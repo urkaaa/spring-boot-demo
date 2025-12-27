@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Employee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4" style="max-width: 600px;">
+    <h1 class="mb-4">✏️ Edit Employee</h1>
+
+    <div class="mb-3">
+        <a href="/employees" class="btn btn-secondary">← Back to Employees</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/employees/update/{id}(id=${employee.id})}" method="post" th:object="${employee}">
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="row mb-3">
+                    <div class="col">
+                        <label class="form-label">First Name *</label>
+                        <input type="text" class="form-control" th:field="*{firstName}" required>
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Last Name *</label>
+                        <input type="text" class="form-control" th:field="*{lastName}" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email *</label>
+                    <input type="email" class="form-control" th:field="*{email}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" class="form-control" th:field="*{phone}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Position *</label>
+                    <input type="text" class="form-control" th:field="*{position}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Salary *</label>
+                    <input type="number" step="0.01" class="form-control" th:field="*{salary}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Hire Date</label>
+                    <input type="date" class="form-control" th:field="*{hireDate}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Department</label>
+                    <select class="form-control" th:field="*{department.id}">
+                        <option value="">-- Select Department --</option>
+                        <option th:each="dept : ${departments}"
+                                th:value="${dept.id}"
+                                th:selected="${employee.department != null and employee.department.id == dept.id}"
+                                th:text="${dept.name}"></option>
+                    </select>
+                </div>
+
+                <div class="alert alert-warning">
+                    <small>⚠️ Changes cannot be undone</small>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='/employees'">Cancel</button>
+                    <button type="submit" class="btn btn-warning">Update Employee</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
